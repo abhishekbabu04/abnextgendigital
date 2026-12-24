@@ -43,7 +43,7 @@ export const IMAGES = {
 
   // Reuse (ek hi image doosre page par)
   'svc-ai-chatbot': '/img/grpAi.webp',
-  'svc-ai-integration': '/img/hero3.webp',
+  'svc-ai-integration': '/img/heroo3.webp',
   'svc-rag-solutions': '/img/whatWeDo.webp',
   'svc-ai-agents': '/img/hero4.webp',
   'svc-landing-page': '/img/svc-responsive-website-3.webp',

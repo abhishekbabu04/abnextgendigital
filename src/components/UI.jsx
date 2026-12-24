@@ -14,21 +14,44 @@ const ICONS = { ArrowRight, Globe, Layers, ShoppingCart, MonitorSmartphone, Smar
 export function useSeo(title, description) {
   useEffect(() => {
     const full = `${title} | ABNextGen Digital`;
+    const url = `${window.location.origin}${window.location.pathname}`;
     document.title = full;
-    const setMeta = (sel, attr, key, val) => {
-      let el = document.querySelector(sel);
-      if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
-      el.setAttribute('content', val);
+
+    const setMeta = (selector, attr, key, value) => {
+      let el = document.querySelector(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', value);
     };
-    if (description) {
-      setMeta('meta[name="description"]', 'name', 'description', description);
-      setMeta('meta[property="og:description"]', 'property', 'og:description', description);
-    }
+
+    // Keep standard, Open Graph and Twitter metadata in sync on every SPA route.
+    const pageDescription = description || 'Website, app, backend and AI development by ABNextGen Digital in Kanpur.';
+    setMeta('meta[name="description"]', 'name', 'description', pageDescription);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', pageDescription);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', pageDescription);
+    setMeta('meta[name="robots"]', 'name', 'robots', title === 'Page not found' ? 'noindex, follow' : 'index, follow');
     setMeta('meta[property="og:title"]', 'property', 'og:title', full);
-    const url = window.location.origin + window.location.pathname;
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', full);
+    setMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
     setMeta('meta[property="og:url"]', 'property', 'og:url', url);
+    setMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
+
+    const imageMeta = document.querySelector('meta[property="og:image"]');
+    if (imageMeta?.content) {
+      const imageUrl = new URL(imageMeta.content, window.location.origin).href;
+      setMeta('meta[property="og:image"]', 'property', 'og:image', imageUrl);
+      setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', imageUrl);
+    }
+
     let canon = document.querySelector('link[rel="canonical"]');
-    if (!canon) { canon = document.createElement('link'); canon.rel = 'canonical'; document.head.appendChild(canon); }
+    if (!canon) {
+      canon = document.createElement('link');
+      canon.rel = 'canonical';
+      document.head.appendChild(canon);
+    }
     canon.href = url;
     window.scrollTo(0, 0);
   }, [title, description]);
