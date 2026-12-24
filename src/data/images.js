@@ -7,9 +7,9 @@
 
 export const IMAGES = {
   'logo': '/img/logo.webp',
-  'hero1': '/img/hero1.webp',
-  'hero2': '/img/hero2.webp',
-  'hero3': '/img/hero3.webp',
+  'hero1': '/img/heroo1.webp',
+  'hero2': '/img/heroo2.webp',
+  'hero3': '/img/heroo3.webp',
   'hero4': '/img/hero4.webp',
   'grpWeb': '/img/grpWeb.webp',
   'grpMobile': '/img/grpMobile.webp',
