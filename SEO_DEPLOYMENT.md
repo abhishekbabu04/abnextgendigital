@@ -20,3 +20,10 @@ The preferred public/SEO domain is `https://www.abnextgen.in`. The Vercel deploy
 Google Search Console mein preferred domain ki sitemap URL submit karo: `https://www.abnextgen.in/sitemap.xml`.
 
 Note: Existing site architecture aur UI rebuild nahi ki gayi. Schema Markup ko jaan-boojhkar skip kiya gaya hai.
+
+
+## Google site name and favicon updates
+- Homepage includes WebSite and Organization structured data naming the brand ABNextGen Digital.
+- Favicon is available at 48x48 and 192x192 using the existing ABNextGen logo.
+- Page titles use the format: ABNextGen Digital | Page topic.
+- Google chooses the displayed site name and favicon; changes may take time after recrawling and are not guaranteed.

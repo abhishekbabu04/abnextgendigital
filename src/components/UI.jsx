@@ -13,7 +13,7 @@ const ICONS = { ArrowRight, Globe, Layers, ShoppingCart, MonitorSmartphone, Smar
 
 export function useSeo(title, description) {
   useEffect(() => {
-    const full = `${title} | ABNextGen Digital`;
+    const full = `ABNextGen Digital | ${title}`;
     const url = `${window.location.origin}${window.location.pathname}`;
     document.title = full;
 
